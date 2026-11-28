@@ -40,16 +40,16 @@ focused_pid=$(swaymsg -t get_tree 2>/dev/null | jq -r '.. | objects | select(.fo
 title="Claude · ${cwd##*/}"
 client_tty=""
 kitty_pid=${KITTY_PID:-}
-visible=1
+attached=1
 if [[ -n ${TMUX_PANE:-} ]]; then
-  IFS=$'\t' read -r session window_name visible < <(tmux display -p -t "$TMUX_PANE" \
-    $'#{session_name}\t#{window_name}\t#{&&:#{session_attached},#{&&:#{window_active},#{pane_active}}}')
+  IFS=$'\t' read -r session window_name attached < <(tmux display -p -t "$TMUX_PANE" \
+    $'#{session_name}\t#{window_name}\t#{?session_attached,1,0}')
   title="Claude · $session:$window_name"
   read -r client_pid client_tty < <(tmux list-clients -t "$session" -F '#{client_pid} #{client_tty}' | head -1)
   kitty_pid=""
   [[ -n ${client_pid:-} ]] && kitty_pid=$(ancestor_kitty_pid "$client_pid")
 fi
-[[ $visible == 1 && -n $kitty_pid && $kitty_pid == "$focused_pid" ]] && exit 0
+[[ $attached == 1 && -n $kitty_pid && $kitty_pid == "$focused_pid" ]] && exit 0
 
 state_dir="${XDG_RUNTIME_DIR:-/tmp}/claude-notify"
 mkdir -p "$state_dir"

@@ -1,0 +1,8 @@
+{
+  "name": "agent-notify",
+  "version": "0.1.0",
+  "description": "Desktop notifications and tmux window status for Claude Code",
+  "author": {
+    "name": "Patrick Drechsler"
+  }
+}
