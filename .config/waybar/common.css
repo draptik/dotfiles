@@ -60,6 +60,7 @@ window#waybar.solo {
 #bluetooth,
 #idle_inhibitor,
 #network,
+#custom-network,
 #language,
 #clock.date,
 #clock.time,
@@ -87,7 +88,8 @@ window#waybar.solo {
     background-color: alpha(@cpu, 0.18);
     color: @cpu;
 }
-#network {
+#network,
+#custom-network {
     background-color: alpha(@network, 0.18);
     color: @network;
     margin-left: 3px;

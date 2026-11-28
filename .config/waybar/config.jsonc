@@ -14,7 +14,7 @@
   ],
   "modules-right": [
     "cpu",
-    "network",
+    "custom/network",
     "pulseaudio",
     "battery",
     "tray"
@@ -88,12 +88,9 @@
       ""
     ]
   },
-  "network": {
-    "format-wifi": " {essid}",
-    "tooltip-format-wifi": "  {essid} {ipaddr} ({signalStrength}%)",
-    "format-ethernet": " ",
-    "tooltip-format-ethernet": "{ipaddr}",
-    "format-disconnected": "⚠ Disconnected"
+  "custom/network": {
+    "exec": "~/.config/waybar/scripts/network.sh",
+    "return-type": "json"
   },
   "pulseaudio": {
     "format": "{icon} {volume:3}%",
