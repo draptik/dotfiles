@@ -7,6 +7,20 @@ kind=$(jq -r '.notification_type // empty' <<<"$input")
 message=$(jq -r '.message // empty' <<<"$input")
 cwd=$(jq -r '.cwd // empty' <<<"$input")
 
+case $event in
+  UserPromptSubmit | PostToolUse) state="" ;;
+  Stop) state=done ;;
+  *) state=waiting ;;
+esac
+if [[ -n ${TMUX_PANE:-} ]]; then
+  if [[ -n $state ]]; then
+    tmux set -w -t "$TMUX_PANE" @claude "$state"
+  else
+    tmux set -wu -t "$TMUX_PANE" @claude
+  fi
+fi
+[[ -z $state ]] && exit 0
+
 urgency=normal
 case "$event:$kind" in
   Stop:*) message="Done" ;;
