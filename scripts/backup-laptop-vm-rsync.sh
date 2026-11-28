@@ -19,8 +19,7 @@ log() { echo "[$(date '+%Y-%m-%d %H:%M:%S')] $*" | tee -a "$LOG"; }
 
 # --- Pre-flight checks ---
 if [[ $EUID -ne 0 ]]; then
-  echo "This script must be run as root." >&2
-  exit 1
+  exec sudo -- "$(realpath "$0")" "$@"
 fi
 
 if ! command -v rsync &>/dev/null; then
