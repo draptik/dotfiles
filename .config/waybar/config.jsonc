@@ -51,7 +51,16 @@
   },
   "clock#date": {
     "format": " {:%a %e %b %Y}",
-    "tooltip-format": "{:%a %e %B %Y}"
+    "tooltip-format": "<b>{:%a %e %B %Y}</b>\n\n<tt>{calendar}</tt>",
+    "calendar": {
+      "mode": "month",
+      "weeks-pos": "left",
+      "format": {
+        "weeks": "<span alpha='50%'>{:%V}</span>",
+        "weekdays": "<b>{}</b>",
+        "today": "<b><u>{}</u></b>"
+      }
+    }
   },
   "clock#time": {
     "interval": 60,
